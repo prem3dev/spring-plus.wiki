@@ -1,4 +1,5 @@
 # Spring Plus
+
 ## Level.1
 
 ### 1. 코드 개선 퀴즈 - @Transactional의 이해
@@ -17,8 +18,21 @@ package org.example.expert.domain.todo.service.TodoService;
 
 ![image](https://github.com/user-attachments/assets/e4a12992-6f31-4569-becb-d0e3911828df)
 
-
 ### 2. 코드 추가 퀴즈 - JWT의 이해
+
+**A. [문제 인식 및 정의]**
+
+**B. [해결 방안]**
+
+**C. [해결 완료]**
+
+package org.example.expert.domain.user.entity.User;
+package org.example.expert.domain.auth.service.AuthService;
+package org.example.expert.domain.auth.dto.request.SignupRequest;
+package org.example.expert.config.JwtUtil;
+package org.example.expert.config.JwtFilter;
+
+![image](https://github.com/user-attachments/assets/41222911-a777-4255-9105-07fc64e0eac8)
 
 ### 3. 코드 개선 퀴즈 -  JPA의 이해
 
