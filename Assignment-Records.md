@@ -77,8 +77,15 @@ CascadeType = PERSIST는 연관된 Entity를 생성 후 영속화 하지 않으�
 ![image](https://github.com/user-attachments/assets/eada2c69-aec0-4a3a-b874-7cf30ee080c6)
 매니저 insert 쿼리가 두 번 날라가서 manager row가 중복으로 생김
 ![image](https://github.com/user-attachments/assets/29b283fe-a69e-4fd7-a995-355749bd90b6)
+정상작동
+![image](https://github.com/user-attachments/assets/604d0350-623d-4fba-bdde-ca6ae7c9a287)
 
 ### 7. N+1
+
+![image](https://github.com/user-attachments/assets/a0dab6c6-62c8-461d-9bfd-81a509fb44be)
+
+select ... from comments ... users ... | 🔹 두 테이블의 컬럼을 한 쿼리로 SELECT
+user_id로 연결됨 연관 필드 c.user가 Lazy 대신 즉시 로딩됨
 
 ### 8. QueryDSL
 
