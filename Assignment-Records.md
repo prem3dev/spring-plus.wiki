@@ -88,6 +88,7 @@ select ... from comments ... users ... | 🔹 두 테이블의 컬럼을 한 쿼
 user_id로 연결됨 연관 필드 c.user가 Lazy 대신 즉시 로딩됨
 
 ### 8. QueryDSL
+![image](https://github.com/user-attachments/assets/3495b897-6b46-4af1-98f7-f101e6fa84bb)
 
 ### 9. Spring Security
 
