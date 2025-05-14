@@ -92,3 +92,7 @@ user_id로 연결됨 연관 필드 c.user가 Lazy 대신 즉시 로딩됨
 
 ### 9. Spring Security
 
+![image](https://github.com/user-attachments/assets/d3aca05d-9dab-4ce1-b464-070f1e353804)
+
+![image](https://github.com/user-attachments/assets/040b8d3e-0813-4071-9e46-c27bdaaf2df6)
+
