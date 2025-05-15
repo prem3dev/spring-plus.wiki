@@ -247,9 +247,32 @@ package org.example.expert.domain.todo.service.TodoService;
     - 권한은 Spring Security의 기능을 사용
 - 토큰 기반 인증 방식은 유지할 거예요. JWT는 그대로 사용
 
-**C. [해결 완료]**
+**B. [해결 과정]**
 
-SpringSecurity 구현은 아래와 같다.
+- 요구 사항에서 Jwt를 유지하기 때문에 SecurityConfig의 SecurityFilterChain() 에서 csrf는 disable로 설정하고 session 또한 SessionCreationPolicy를 STATELESS로 설정했다.
+
+- requestMatchers("auth/**").permitAll().anyRequest().authenticated())를 이용하여 기존 jwt 내부의 whiteList 개념을 적용, SecurityContextHolder에 인증 객체가 존재하지 않아도 해당 url로 시작하는 경우 허용되도록 설정했다.
+
+- SpringSecurity 기반에서 도메인에서 사용 중인 @Auth AuthUser를 그대로 사용하기 위해 AuthUserArgumentResolver의 resolveArgument()에서 인증 정보를 requset가 아닌 SecurityContextHolder에서 가져와 임시 인증 객체인 AuthUser를 생성하도록 변경하였다.
+
+- Admin인 전용 Api의 경우 @PreAuthorize("hasAuthority('ADMIN')") 로직을 추가하였고
+
+이를 위해
+
+  - UserRole Enum에서 아래와 같은 메서드 추가
+
+`public String getAuthority() {
+        return "Role_" + name();
+    }` 
+
+  - CustomUserDetails에서 아래와 같이 이를 사용하였다.
+
+` @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(user.getUserRole().getAuthority()));
+    }`
+
+**C. [해결 완료]**
 
 package org.example.expert.config.SecurityConfig;
 
@@ -260,27 +283,6 @@ package org.example.expert.config.JwtFilter;
 package org.example.expert.config.AuthUserArgumentResolver;
 
 package org.example.expert.domain.user.service.CustomUserDetailsService;
-
-요구 사항에서 Jwt를 유지하기 때문에 SecurityConfig의 SecurityFilterChain() 에서 csrf는 disable로 설정하고 session 또한 SessionCreationPolicy를 STATELESS로 설정했다.
-
-requestMatchers("auth/**").permitAll().anyRequest().authenticated())를 이용하여 기존 jwt 내부의 whiteList 개념을 적용, SecurityContextHolder에 인증 객체가 존재하지 않아도 해당 url로 시작하는 경우 허용되도록 설정했다.
-
-SpringSecurity 기반에서 도메인에서 사용 중인 @Auth AuthUser를 그대로 사용하기 위해 AuthUserArgumentResolver의 resolveArgument()에서 인증 정보를 requset가 아닌 SecurityContextHolder에서 가져와 임시 인증 객체인 AuthUser를 생성하도록 변경하였다.
-
-Admin인 전용 Api의 경우 @PreAuthorize("hasAuthority('ADMIN')") 로직을 추가하였고 이를 위해
-
-UserRole Enum에서 아래와 같은 메서드 추가
-
-`public String getAuthority() {
-        return "Role_" + name();
-    }` 
-
-CustomUserDetails에서 아래와 같이 이를 사용하였다.
-
-` @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(user.getUserRole().getAuthority()));
-    }`
 
 - SecurityContextHolder에 인증 정보 존재 여부 확인
 
